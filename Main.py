@@ -3,6 +3,7 @@
 import os, sys
 import RPi.GPIO as GPIO
 from time import sleep
+import pygame
 
 
 try:
@@ -31,6 +32,9 @@ def main():
     # set GPIO to use pin 19 as a button to activate and pins 20 for signal for a servo
     GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)
     print("GPIO pins configured.")
+    pygame.mixer.init()
+    reward = pygame.mixer.Sound('sounds/dial_move.ogg')
+    thanks = pygame.mixer.Sound('sounds/dial_move.ogg')
 
     # Loop the application to check for button press
     while True:
@@ -45,7 +49,10 @@ def main():
             pwm.ChangeDutyCycle(10) # Tells the servo to turn to the right ( +90 deg position )
             sleep(0.5) # Tells the servo to Delay for 5sec
             pwm.stop(0) # Stop the servo with 0 duty cycle ( at 0 deg position )
-            
+
             while GPIO.input(19) == GPIO.HIGH:
                 sleep(0.1) # Wait for button release
 
+            #play audio
+            thanks.play()
+            sleep(2)
