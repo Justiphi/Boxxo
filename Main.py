@@ -5,30 +5,28 @@ import RPi.GPIO as GPIO
 from time import sleep
 import pygame
 
-
-try:
-    # Stops all warnings from appearing
-    GPIO.setwarnings(False)
-    # We name all the pins on BOARD mode
-    GPIO.setmode(GPIO.BOARD)
-    # Set an output for the PWM Signal
-    GPIO.setup(20, GPIO.OUT)
-
-    # Set a power output for the Button
-    GPIO.setup(26, GPIO.OUT)
-    GPIO.output(26, GPIO.HIGH)
-
-    # Set a power output for the Servo
-    GPIO.setup(16, GPIO.OUT)
-    GPIO.output(16, GPIO.HIGH)
-    print("GPIO AVAILABLE")
-    
-except Exception:
-    _, err, _ = sys.exc_info()
-    print("GPIO UNAVAILABLE (%s)" % err)
-
-
 def main():
+    try:
+        # Stops all warnings from appearing
+        GPIO.setwarnings(False)
+        # We name all the pins on BOARD mode
+        GPIO.setmode(GPIO.BOARD)
+        # Set an output for the PWM Signal
+        GPIO.setup(20, GPIO.OUT)
+
+        # Set a power output for the Button
+        GPIO.setup(26, GPIO.OUT)
+        GPIO.output(26, GPIO.HIGH)
+
+        # Set a power output for the Servo
+        GPIO.setup(16, GPIO.OUT)
+        GPIO.output(16, GPIO.HIGH)
+        print("GPIO AVAILABLE")
+
+    except Exception:
+        _, err, _ = sys.exc_info()
+        print("GPIO UNAVAILABLE (%s)" % err)
+
     # set GPIO to use pin 19 as a button to activate and pins 20 for signal for a servo
     GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)
     print("GPIO pins configured.")
